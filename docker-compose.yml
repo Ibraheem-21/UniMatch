@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: unimatch-postgres
+    environment:
+      POSTGRES_USER: unimatch
+      POSTGRES_PASSWORD: unimatch
+      POSTGRES_DB: unimatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - unimatch_pg_data:/var/lib/postgresql/data
+
+volumes:
+  unimatch_pg_data:
